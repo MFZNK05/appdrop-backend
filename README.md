@@ -1,6 +1,6 @@
 # AppDrop Backend
 
-A REST API in Go for managing mobile app pages and widgets — a simplified CMS where **Pages** represent screens and **Widgets** are UI components on those screens.
+A REST API in Go for managing mobile app pages and widgets.
 
 ---
 
@@ -99,11 +99,9 @@ Server starts at `http://localhost:8080`.
 ```
 
 **Separation of concerns:**
-- **`models/`** — Pure data: structs, validation rules, error types. No dependencies on DB or HTTP.
-- **`db/`** — Database only: SQL queries, transactions, connection pooling. Knows about models but not HTTP.
-- **`http/`** — HTTP only: routing, request parsing, response writing. Calls into `db/` layer.
-
-Each layer depends only on the one below it: `http → db → models`.
+- **`models/`** — Structs, validation rules, error types.
+- **`db/`** — SQL queries, transactions, connection pooling.
+- **`http/`** — Routing, request parsing, response writing.
 
 ---
 
