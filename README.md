@@ -37,8 +37,7 @@ A REST API in Go for managing mobile app pages and widgets — a simplified CMS 
 - [x] Pagination on `GET /pages` (`?page=1&limit=10`)
 - [x] Filter widgets by type (`GET /pages/:id?widget_type=banner`)
 - [x] Request logging middleware (method, path, status, duration)
-- [x] Unit tests for validation logic (26 tests)
-- [x] E2E API test script (41 tests)
+- [x] Unit tests for validation logic
 
 ---
 
@@ -48,22 +47,25 @@ A REST API in Go for managing mobile app pages and widgets — a simplified CMS 
 - Go 1.22+
 - Docker & Docker Compose
 
-### Run
+### 1. Environment Setup
 
-```bash
-# 1. Create a .env file in the project root
-cat <<EOF > .env
+Create a `.env` file in the project root:
+
+```
 DATABASE_URL=postgres://appdrop:appdrop@localhost:5432/appdrop?sslmode=disable
 PORT=8080
-EOF
+```
 
-# 2. Start PostgreSQL
+### 2. Run
+
+```bash
+# Start PostgreSQL
 docker-compose up -d
 
-# 3. Run database migrations
+# Run database migrations
 make migrate
 
-# 4. Start the server
+# Start the server
 make run
 ```
 
@@ -74,26 +76,26 @@ Server starts at `http://localhost:8080`.
 ## Project Structure
 
 ```
-├── cmd/server/main.go        # Entry point — server setup, graceful shutdown
+├── cmd/server/main.go          # Entry point — server setup, graceful shutdown
 ├── internal/
-│   ├── models/                # Data models and validation
-│   │   ├── page.go            # Page struct, create/update request validation
-│   │   ├── widget.go          # Widget struct, type/config validation, reorder
-│   │   └── errors.go          # Structured error types (AppError)
-│   ├── db/                    # Database layer (PostgreSQL)
-│   │   ├── db.go              # Connection pool setup
-│   │   ├── page_repo.go       # Page queries (CRUD, pagination, home logic)
-│   │   └── widget_repo.go     # Widget queries (CRUD, reorder, type filter)
-│   └── http/                  # HTTP layer
-│       ├── router.go          # Route definitions (gorilla/mux)
-│       ├── pages.go           # Page handlers
-│       ├── widgets.go         # Widget handlers
-│       ├── helpers.go         # JSON read/write, error responses, UUID parsing
-│       └── middleware.go      # Logging and panic recovery
-├── migrations/001_init.sql    # Database schema
-├── docker-compose.yml         # PostgreSQL container
-├── Makefile                   # Build, run, migrate, test commands
-└── test_api.sh                # E2E API test script
+│   ├── models/                 # Data models and validation
+│   │   ├── page.go             # Page struct, create/update request validation
+│   │   ├── widget.go           # Widget struct, type/config validation, reorder
+│   │   ├── errors.go           # Structured error types (AppError)
+│   │   └── validation_test.go  # Unit tests for all validation logic
+│   ├── db/                     # Database layer (PostgreSQL)
+│   │   ├── db.go               # Connection pool setup
+│   │   ├── page_repo.go        # Page queries (CRUD, pagination, home logic)
+│   │   └── widget_repo.go      # Widget queries (CRUD, reorder, type filter)
+│   └── http/                   # HTTP layer
+│       ├── router.go           # Route definitions (gorilla/mux)
+│       ├── pages.go            # Page handlers
+│       ├── widgets.go          # Widget handlers
+│       ├── helpers.go          # JSON read/write, error responses, UUID parsing
+│       └── middleware.go       # Logging and panic recovery
+├── migrations/001_init.sql     # Database schema
+├── docker-compose.yml          # PostgreSQL container
+└── Makefile                    # Build, run, migrate, test commands
 ```
 
 **Separation of concerns:**
@@ -164,11 +166,7 @@ curl -X DELETE http://localhost:8080/widgets/<widget-id>
 ## Running Tests
 
 ```bash
-# Unit tests (validation logic)
 make test
-
-# E2E API tests (requires running server)
-bash test_api.sh
 ```
 
 ---
